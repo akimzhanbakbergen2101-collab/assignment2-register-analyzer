@@ -100,6 +100,35 @@ main:
     mov edx, 0x55667788                 ; also clears bits 32-63
     mov [rdx_after_edx], rdx            ; BP 6
 
+    ; ========== 2) ADDRESSING MODES ==========
+    ; ---------- Part A: register and immediate ----------
+    mov rax, rbx                        ; register -> register
+    mov rcx, 100                        ; immediate -> register
+    mov rdx, 0x1234                     ; immediate -> register
+
+    ; ---------- Part B, Task 1: direct ----------
+    mov rax, [numbers]                  ; BP 7, RAX = numbers[0] after this line
+    mov [direct_value], rax
+
+    ; ---------- Part B, Task 2: register indirect ----------
+    lea rbx, [numbers]                  ; RBX = address of the array, not its value
+    mov rax, [rbx]                      ; address = RBX
+    mov [indirect_value], rax
+
+    ; ---------- Part B, Task 3: based-indexed ----------
+    mov rcx, 3                          ; index
+    mov rax, [rbx + rcx*ELEMENT_SIZE]   ; address = RBX + 3*8 = RBX + 24
+    mov [indexed_value], rax
+
+    ; ---------- Part B, Task 4: displacement ----------
+    mov rax, [rbx + ELEMENT_SIZE]       ; numbers[1]: address = RBX + 8
+    mov [second_element], rax
+    mov rcx, 2
+    mov rax, [rbx + rcx*ELEMENT_SIZE]   ; numbers[2]: address = RBX + 2*8 = RBX + 16
+    mov [third_element], rax
+    mov rax, [rbx + rcx*ELEMENT_SIZE + 2*ELEMENT_SIZE] ; numbers[4]: RBX + 2*8 + 16 = RBX + 32
+    mov [fifth_element], rax
+
     ; ========== END ==========
     xor eax, eax                        ; BP 16: check all results in memory; return 0
     pop rbx
