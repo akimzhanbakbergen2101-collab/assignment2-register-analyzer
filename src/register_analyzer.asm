@@ -66,6 +66,40 @@ main:
     mov rbp, rsp                        ; for correct debugging in SASM
     push rbx                            ; RBX must be restored before return
 
+    ; ========== 1) REGISTERS ==========
+    ; ---------- Task 1: load the variables ----------
+    mov rax, [value_a]                  ; RAX = 100
+    mov rbx, [value_b]                  ; RBX = 250
+    mov rcx, [value_c]                  ; RCX = 500
+    mov [loaded_a], rax                 ; save RAX: loading AL changes its low byte
+    mov [loaded_b], rbx
+    mov [loaded_c], rcx
+    mov al, [byte_data]                 ; AL = 0x3A
+    mov dx, [word_data]                 ; DX = 0x1234
+    mov [loaded_byte], al               ; BP 1
+    mov [loaded_word], dx
+
+    ; ---------- Task 2: RAX, EAX, AX, AH, AL ----------
+    mov rax, 0x123456789ABCDEF0
+    mov [rax_start], rax                ; BP 2: EAX=9ABCDEF0 AX=DEF0 AH=DE AL=F0
+    mov al, 0x55                        ; changes only bits 0-7
+    mov [rax_after_al], rax             ; BP 3
+    mov ax, 0x1122                      ; changes only bits 0-15
+    mov [rax_after_ax], rax             ; BP 4
+    mov eax, 0xAABBCCDD                 ; also clears bits 32-63
+    mov [rax_after_eax], rax            ; BP 5
+
+    ; the same rules for RBX, RCX and RDX
+    mov rbx, 0x1111111111111111
+    mov bh, 0x55                        ; changes only bits 8-15
+    mov [rbx_after_bh], rbx
+    mov rcx, 0x2222222222222222
+    mov cx, 0x5566                      ; changes only bits 0-15
+    mov [rcx_after_cx], rcx
+    mov rdx, 0x3333333333333333
+    mov edx, 0x55667788                 ; also clears bits 32-63
+    mov [rdx_after_edx], rdx            ; BP 6
+
     ; ========== END ==========
     xor eax, eax                        ; BP 16: check all results in memory; return 0
     pop rbx
