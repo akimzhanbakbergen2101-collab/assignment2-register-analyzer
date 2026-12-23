@@ -129,6 +129,23 @@ main:
     mov rax, [rbx + rcx*ELEMENT_SIZE + 2*ELEMENT_SIZE] ; numbers[4]: RBX + 2*8 + 16 = RBX + 32
     mov [fifth_element], rax
 
+    ; ========== 3) PROCESSOR FLAGS ==========
+    ; MOV does not change flags, so saving the result is safe
+    ; ---------- Part A: Zero Flag ----------
+    mov rax, 25                         ; BP 8: check the array values in memory
+    sub rax, 25                         ; RAX = 0
+    mov [zero_result], rax              ; BP 9: ZF=1 CF=0 SF=0 OF=0
+
+    ; ---------- Parts B and C: Carry Flag and Sign Flag ----------
+    mov ax, 3
+    sub ax, 5                           ; AX = 0xFFFE (65534 unsigned, -2 signed)
+    mov [borrow_result], ax             ; BP 10: ZF=0 CF=1 SF=1 OF=0
+
+    ; ---------- Part D: Overflow Flag ----------
+    mov al, 127                         ; largest signed 8-bit number
+    add al, 1                           ; AL = 0x80 (128 unsigned, -128 signed)
+    mov [overflow_result], al           ; BP 11: ZF=0 CF=0 SF=1 OF=1
+
     ; ========== END ==========
     xor eax, eax                        ; BP 16: check all results in memory; return 0
     pop rbx
