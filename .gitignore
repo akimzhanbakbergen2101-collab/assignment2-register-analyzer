@@ -1,0 +1,7 @@
+*.o
+*.obj
+*.exe
+*.lst
+.idea/
+*.iml
+.DS_Store
