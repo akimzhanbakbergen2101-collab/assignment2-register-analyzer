@@ -146,6 +146,23 @@ main:
     add al, 1                           ; AL = 0x80 (128 unsigned, -128 signed)
     mov [overflow_result], al           ; BP 11: ZF=0 CF=0 SF=1 OF=1
 
+    ; ========== 4) BITWISE OPERATIONS ==========
+    mov al, [bit_a]
+    and al, [bit_b]                     ; 1 only where both bits are 1
+    mov [and_result], al                ; BP 12: AL = 0x0C
+
+    mov al, [bit_a]
+    or al, [bit_b]                      ; 1 where at least one bit is 1
+    mov [or_result], al                 ; BP 13: AL = 0x3F
+
+    mov al, [bit_a]
+    xor al, [bit_b]                     ; 1 where the bits are different
+    mov [xor_result], al                ; BP 14: AL = 0x33
+
+    mov al, [bit_a]
+    not al                              ; every bit is inverted, flags do not change
+    mov [not_result], al                ; BP 15: AL = 0xC3, flags are still from XOR
+
     ; ========== END ==========
     xor eax, eax                        ; BP 16: check all results in memory; return 0
     pop rbx
